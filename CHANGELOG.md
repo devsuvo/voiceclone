@@ -2,13 +2,9 @@
 
 All notable changes to Voice Clone. Versions follow SemVer.
 
-## [0.3.4] - 2026-12-22
-
-### Changed
-- Faster long text: the reference clip is analysed once per voice, not again for every part.
-- Cancel now stops in the middle of a part (it used to wait until the current part was finished).
-
 ## [0.4.0] - 2026-12-22
+
+Includes the 0.3.4 changes below (made at the same time).
 
 ### Added
 - **macOS version (Apple Silicon M1-M4).** After `git clone`, double-click **Voice Clone.app** (or `Start Voice Clone.command`). The first run installs Homebrew, Python 3.11 and ffmpeg if missing, the Python packages and the voice model (asks before the 3.3 GB Bangla model); later runs check GitHub for updates (`git pull`), reinstall packages only when `requirements.txt` changed, start the app and open the browser.
@@ -25,6 +21,12 @@ All notable changes to Voice Clone. Versions follow SemVer.
 
 ### Notes
 - The Mac version has not been run on a real Mac yet (built and checked on Windows). Intel Macs are not supported: PyTorch 2.6 only ships Apple Silicon builds for macOS.
+
+## [0.3.4] - 2026-12-22
+
+### Changed
+- Faster long text: the reference clip is analysed once per voice, not again for every part.
+- Cancel now stops in the middle of a part (it used to wait until the current part was finished).
 
 ## [0.3.3] - 2026-12-22
 
