@@ -1,0 +1,9 @@
+# Mac scripts must keep LF line endings, Windows batch files CRLF
+*.sh        text eol=lf
+*.command   text eol=lf
+**/MacOS/*  text eol=lf
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+*.icns      binary
+*.ico       binary
+*.png       binary

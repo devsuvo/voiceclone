@@ -1,0 +1,10 @@
+#!/bin/bash
+# "Voice Clone" app icon: opens Terminal and runs the launcher that sits next to this app.
+APP_PARENT="$(cd "$(dirname "$0")/../../.." && pwd)"
+LAUNCHER="$APP_PARENT/Start Voice Clone.command"
+if [ ! -f "$LAUNCHER" ]; then
+    osascript -e 'display alert "Voice Clone" message "Start Voice Clone.command was not found next to the app. Keep the app inside the voiceclone folder."'
+    exit 1
+fi
+chmod +x "$LAUNCHER" 2>/dev/null
+open -a Terminal "$LAUNCHER"

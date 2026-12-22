@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+models/
+logs/
+# everything under data/ is private (voices, outputs, trash, database)
+data/*
+!data/voices/
+data/voices/*
+!data/voices/.gitkeep
+!data/outputs/
+data/outputs/*
+!data/outputs/.gitkeep
+.env
+node_modules/
+# frontend/dist IS committed, so a Mac / new PC does not need Node.js to run the app
+frontend/screenshots/

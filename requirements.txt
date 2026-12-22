@@ -1,0 +1,32 @@
+# Voice Clone 0.4.0 - versions that actually installed on this PC (Python 3.11.9, Windows 11).
+# macOS (Apple Silicon): Start Voice Clone.command installs this same list from PyPI (no index URL needed).
+# Full exact environment (every sub-dependency): requirements-lock.txt
+#
+# Install PyTorch FIRST from the right index:
+#   CPU   : pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+#   NVIDIA: pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# then:  pip install -r requirements.txt
+
+torch==2.6.0
+torchaudio==2.6.0
+chatterbox-tts==0.1.7
+resemble-perth==1.0.1
+librosa==0.11.0
+numpy==1.26.4
+soundfile==0.14.0
+sounddevice==0.5.6
+
+# backend (Step 2)
+fastapi==0.163.2
+uvicorn[standard]==0.58.0
+sqlmodel==0.0.51
+python-multipart==0.0.37
+
+# tests
+pytest==9.2.0
+httpx==0.29.0
+
+# Bangla engine (BanglaBox)
+peft==0.22.0
+bnnumerizer==0.0.2
+bnunicodenormalizer==0.1.7
