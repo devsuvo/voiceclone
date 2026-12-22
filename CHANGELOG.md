@@ -2,6 +2,13 @@
 
 All notable changes to Voice Clone. Versions follow SemVer.
 
+## [0.4.1] - 2026-12-22
+
+### Added
+- **Voice packs:** move a saved voice to another computer (Windows -> Mac). `python scripts/export_voice.py --name Eva` writes `Eva.voicepack.zip` (cleaned reference clip + languages + consent record) to the Desktop. On the other computer the app imports every pack in `voice_import/` on start (the Mac launcher also picks packs up from `~/Downloads` and `~/Desktop`), keeps the consent record, adds an "imported" consent entry and skips a voice that already exists. A pack without consent is refused. Voices stay out of git (the GitHub repo is public).
+- Mac launcher option `--bangla`: downloads the Bangla model without asking, so the whole Mac install can be one pasted command.
+- 2 tests for voice packs.
+
 ## [0.4.0] - 2026-12-22
 
 Includes the 0.3.4 changes below (made at the same time).

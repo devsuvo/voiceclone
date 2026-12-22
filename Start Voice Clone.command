@@ -4,9 +4,14 @@
 # First run: installs Homebrew / Python 3.11 / ffmpeg if missing, the Python packages
 # and the AI model (takes a while). Later runs: checks for updates and starts the app.
 # Keep this Terminal window open while you use the app; close it (or press Ctrl+C) to stop.
+#
+# Option: --bangla  download the Bangla model without asking (for a one-command install).
+# Voices from another computer: put <Name>.voicepack.zip in ~/Downloads or voice_import/.
 
 cd "$(dirname "$0")" || exit 1
 ROOT="$(pwd)"
+WANT_BANGLA=0
+for arg in "$@"; do [ "$arg" = "--bangla" ] && WANT_BANGLA=1; done
 
 say()  { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m%s\033[0m\n' "$*"; }
@@ -106,7 +111,13 @@ if [ ! -d models/huggingface/hub/models--ResembleAI--chatterbox ]; then
     say "Downloading the voice model (about 3 GB, first run only)..."
     .venv/bin/python scripts/download_models.py || fail "Model download failed. Double-click again to resume."
 fi
-if [ ! -f models/banglabox/checkpoint/NEW_VOCAB_SIZE.txt ] && [ ! -f data/.bangla-asked ]; then
+BANGLA_READY=0
+[ -f models/banglabox/checkpoint/NEW_VOCAB_SIZE.txt ] && BANGLA_READY=1
+if [ "$BANGLA_READY" = 0 ] && [ "$WANT_BANGLA" = 1 ]; then
+    say "Downloading the Bangla voice model (about 3.3 GB, first run only)..."
+    .venv/bin/python scripts/download_models.py --bangla-only \
+        || fail "Bangla model download failed. Run the same command again to resume."
+elif [ "$BANGLA_READY" = 0 ] && [ ! -f data/.bangla-asked ]; then
     echo
     read -r -p "Download the Bangla voice model too (about 3.3 GB)? [y/N] " answer
     touch data/.bangla-asked
@@ -118,6 +129,14 @@ if [ ! -f models/banglabox/checkpoint/NEW_VOCAB_SIZE.txt ] && [ ! -f data/.bangl
         *) echo "Skipped. Later run: .venv/bin/python scripts/download_models.py --bangla-only" ;;
     esac
 fi
+
+# --- Voices copied from another computer (voice packs) -------------------------
+mkdir -p voice_import
+for pack in "$HOME"/Downloads/*.voicepack.zip "$HOME"/Desktop/*.voicepack.zip; do
+    [ -f "$pack" ] || continue
+    say "Found voice pack: $(basename "$pack") - it will be added to Voices."
+    mv -f "$pack" voice_import/
+done
 
 # --- User interface (built copy is in git; rebuild only if it is missing) --------
 if [ ! -f frontend/dist/index.html ]; then

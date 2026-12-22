@@ -24,6 +24,7 @@ from app.core import config
 from app import db
 from app.api import generations, library, system, voices
 from app.engines import get_engine
+from app.services import voicepacks
 from app.services.engine_manager import manager, startup_engine
 from app.services.jobs import jobs
 
@@ -55,6 +56,7 @@ async def lifespan(app: FastAPI):
     setup_logging()
     log.info("Voice Clone %s starting (data: %s)", config.APP_VERSION, config.DATA_DIR)
     db.init_db()
+    voicepacks.import_folder()                   # voices copied from another computer (voice_import/)
     jobs.fail_stale_jobs()
     jobs.start()
     get_engine(startup_engine())                 # create the instance (cheap); weights load below

@@ -13,6 +13,9 @@ data/voices/*
 data/outputs/*
 !data/outputs/.gitkeep
 .env
+# voice packs copied from another computer (private voices)
+voice_import/
+*.voicepack.zip
 node_modules/
 # frontend/dist IS committed, so a Mac / new PC does not need Node.js to run the app
 frontend/screenshots/

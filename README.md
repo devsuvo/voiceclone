@@ -27,6 +27,21 @@ Tip: drag it to the Dock to keep the icon there (keep the `voiceclone` folder wh
 - Optional, faster on a Mac: set `"device": "mps"` in `config.json` (Apple GPU). If generation
   then fails, set it back to `"auto"`.
 
+#### One command (with Bangla)
+
+Paste this into Terminal. It clones (or reuses) `~/voiceclone`, installs everything including
+the Bangla model, and starts the app:
+
+```bash
+cd ~ && { [ -d voiceclone ] || git clone https://github.com/devsuvo/voiceclone.git; } && open voiceclone && ./voiceclone/"Start Voice Clone.command" --bangla
+```
+
+#### Bring your voices from Windows (voice packs)
+
+Voices are private and are not in git. On Windows: `.venv\Scripts\python.exe scripts\export_voice.py --name Eva`
+(writes `Eva.voicepack.zip` to the Desktop). Copy that zip to the Mac's **Downloads** folder
+(AirDrop, Google Drive, USB). The next start of the app adds the voice by itself.
+
 ### Windows
 
 ```powershell
