@@ -91,6 +91,7 @@ DEFAULT_LANGUAGE = "en"
 # Reference clip guidance (seconds)
 REF_MIN_SECONDS = 5.0
 REF_MAX_SECONDS = 30.0
+REF_SCAN_SECONDS = 300.0             # how much of a long recording is searched for the best part
 REF_HARD_MIN_SECONDS = 1.0          # shorter than this is rejected
 REF_QUIET_DBFS = -40.0              # quieter than this (before normalising) gets a warning
 ALLOWED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".webm"}

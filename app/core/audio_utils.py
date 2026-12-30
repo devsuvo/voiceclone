@@ -104,6 +104,20 @@ def _nice_duration(seconds: float) -> str:
     return f"{seconds / 60:.0f} min"
 
 
+def _best_part(audio: np.ndarray, sample_rate: int) -> np.ndarray | None:
+    """The most typical part of a long recording, or None to keep its start."""
+    try:
+        from app.core.reference_pick import pick_reference, voice_embedder
+
+        embed = voice_embedder()
+        return pick_reference(audio, sample_rate, config.REF_MAX_SECONDS, embed) if embed else None
+    except Exception:
+        import logging
+
+        logging.getLogger("voiceclone.reference").exception("Could not search for the best part; using the start")
+        return None
+
+
 def clean_reference(src: str | Path, sample_rate: int, out_dir: Path | None = None,
                     out_path: Path | None = None) -> CleanResult:
     """Full cleaning pipeline. Returns the path of the cleaned WAV + warnings.
@@ -117,14 +131,22 @@ def clean_reference(src: str | Path, sample_rate: int, out_dir: Path | None = No
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # a reference only needs 10-20 s; never decode or keep more than a short piece of a long recording
-    raw = load_audio(src, sample_rate, max_seconds=config.REF_MAX_SECONDS * 3)
+    # a reference only needs 10-20 s; never decode more than the first minutes of a long recording
+    raw = load_audio(src, sample_rate, max_seconds=config.REF_SCAN_SECONDS)
     original_duration = probe_duration(src) or len(raw) / sample_rate
     audio = trim_silence(raw, sample_rate)
     cut_note = None
     keep = int(config.REF_MAX_SECONDS * sample_rate)
-    if len(audio) > keep:
-        audio = audio[:keep].copy()
+    best = _best_part(audio, sample_rate) if len(audio) > keep else None
+    if best is not None:
+        audio = best
+        cut_note = (
+            f"The recording is {_nice_duration(original_duration)} long. The start did not sound like the rest, so "
+            f"the {len(audio) / sample_rate:.0f} s that are most typical of this voice were kept as the reference. "
+            "Play the clip on the voice card to check that it is the right person."
+        )
+    elif len(audio) > keep:
+        audio = trim_silence(raw[: int(config.REF_MAX_SECONDS * 3 * sample_rate)], sample_rate)[:keep].copy()
         fade = int(sample_rate * 0.05)
         audio[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
         cut_note = (

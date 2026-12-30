@@ -2,6 +2,16 @@
 
 All notable changes to Voice Clone. Versions follow SemVer.
 
+## [0.4.3] - 2026-12-30
+
+### Changed
+- **Closer clone from long recordings.** The model copies the voice colour from the first 10 seconds of the reference and the speaking style from the first 6. For a recording over 30 seconds the app now checks (in the first 5 minutes) whether the start sounds like the speaker's normal voice. If it clearly does not, the most typical stretches are used instead, the best one first and with long pauses shortened. A good start is kept as before. Measured with the BanglaBox model on a voice with an untypical start, two sentences: likeness 0.886 -> 0.944 (real clips of the speaker: 0.938) and pitch 229 -> 211 Hz (the speaker's own: 207 Hz). A second voice with a typical start gained nothing from a different part, so its start is kept.
+- Saving a recording of several minutes takes about half a minute longer.
+- 3 tests for choosing the reference.
+
+### Tested, not changed
+- Other CFG, temperature and exaggeration values, and correcting pitch or tone after generation, did not bring the clone closer.
+
 ## [0.4.2] - 2026-12-30
 
 ### Added

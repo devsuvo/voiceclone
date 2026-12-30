@@ -244,7 +244,7 @@ function UploadBox({ clip, onClip }: { clip: Clip | null; onClip: (c: Clip | nul
       >
         {clip ? <FileAudio size={24} color="#0915aa" /> : <Upload size={24} color="#94a3b8" />}
         <b className="ink truncate" style={{ maxWidth: '100%' }}>{clip ? clip.name : 'Drop an audio file here, or click to choose'}</b>
-        <span className="small muted">{clip ? 'Click to choose a different file' : 'mp3, wav, m4a, ogg or webm · 10 to 20 seconds is best (from a long file only the first 30 s is used)'}</span>
+        <span className="small muted">{clip ? 'Click to choose a different file' : 'mp3, wav, m4a, ogg or webm · 10 to 20 seconds is best (from a longer file, 30 s of typical speech is picked)'}</span>
         <input ref={input} type="file" accept={ACCEPT} hidden onChange={(e) => take(e.target.files?.[0])} />
       </div>
       {clip && <audio controls src={clip.url} style={{ width: '100%' }} />}
