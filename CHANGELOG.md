@@ -2,6 +2,11 @@
 
 All notable changes to Voice Clone. Versions follow SemVer.
 
+## [0.4.2] - 2026-12-30
+
+### Added
+- **Bangla recording script.** The Record tab of "Add voice" / "Replace clip" now has an English / Bangla switch above the text to read. Picking Bangla as a voice language shows the Bangla script by itself, and choosing a script also ticks that language on the voice.
+
 ## [0.4.1] - 2026-12-22
 
 ### Added

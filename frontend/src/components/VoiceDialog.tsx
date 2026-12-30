@@ -9,10 +9,24 @@ import { Dialog, useToast } from './ui'
 const MAX_RECORD_SECONDS = 20
 const ACCEPT = '.mp3,.wav,.m4a,.ogg,.webm'
 const ALLOWED = ['mp3', 'wav', 'm4a', 'ogg', 'webm']
-const SAMPLE_TEXT =
-  'Hello, this is my voice. I am reading this short paragraph in a calm and natural way, at my normal speed. ' +
-  'The weather is nice today, and I am happy to try this voice clone app. One, two, three, four, five. ' +
-  'Thank you for listening to me.'
+type ScriptLang = 'en' | 'bn'
+/** Text to read while recording. Each one takes about 15 to 20 seconds at a normal speed. */
+const SCRIPTS: Record<ScriptLang, { label: string; text: string }> = {
+  en: {
+    label: 'English',
+    text:
+      'Hello, this is my voice. I am reading this short paragraph in a calm and natural way, at my normal speed. ' +
+      'The weather is nice today, and I am happy to try this voice clone app. One, two, three, four, five. ' +
+      'Thank you for listening to me.',
+  },
+  bn: {
+    label: 'Bangla',
+    text:
+      'হ্যালো, এটা আমার কণ্ঠ। আমি শান্তভাবে, স্বাভাবিক গতিতে এই ছোট লেখাটা পড়ছি। ' +
+      'আজকের আবহাওয়া বেশ সুন্দর, আর এই ভয়েস ক্লোন অ্যাপটা ব্যবহার করতে আমার ভালো লাগছে। ' +
+      'এক, দুই, তিন, চার, পাঁচ। আমার কথা শোনার জন্য আপনাকে ধন্যবাদ।',
+  },
+}
 export const CONSENT_TEXT = 'This is my own voice, or I have the owner\'s permission to clone it.'
 
 interface Clip { blob: Blob; name: string; url: string }
@@ -60,7 +74,12 @@ function LanguagePicker({ value, onChange }: { value: string[]; onChange: (v: st
 }
 
 // ---------- recorder ----------
-function Recorder({ clip, onClip }: { clip: Clip | null; onClip: (c: Clip | null) => void }) {
+function Recorder({ clip, onClip, script, onScript }: {
+  clip: Clip | null
+  onClip: (c: Clip | null) => void
+  script: ScriptLang
+  onScript: (s: ScriptLang) => void
+}) {
   const prefs = usePrefs()
   const [recording, setRecording] = useState(false)
   const [seconds, setSeconds] = useState(0)
@@ -158,8 +177,18 @@ function Recorder({ clip, onClip }: { clip: Clip | null; onClip: (c: Clip | null
   return (
     <div className="stack" style={{ gap: 12 }}>
       <div>
-        <div className="label" style={{ marginBottom: 5 }}>Read this aloud in your normal voice</div>
-        <div className="read-box">{SAMPLE_TEXT}</div>
+        <div className="read-head">
+          <span className="label">Read this aloud in your normal voice</span>
+          <div className="row" style={{ gap: 6 }} role="group" aria-label="Script language">
+            {(Object.keys(SCRIPTS) as ScriptLang[]).map((code) => (
+              <button key={code} type="button" className={`chip script-chip ${script === code ? 'blue' : ''}`}
+                      aria-pressed={script === code} onClick={() => onScript(code)}>
+                {SCRIPTS[code].label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="read-box" lang={script}>{SCRIPTS[script].text}</div>
       </div>
       <div className="rec-panel">
         {clip && !recording ? (
@@ -232,6 +261,14 @@ export function VoiceDialog({ replace, onClose }: { replace?: Voice; onClose: ()
   const [clip, setClip] = useState<Clip | null>(null)
   const [name, setName] = useState('')
   const [languages, setLanguages] = useState<string[]>(['en'])
+  // The script follows the voice's languages (Bangla picked -> Bangla text) until one is chosen by hand.
+  const [pickedScript, setPickedScript] = useState<ScriptLang | null>(null)
+  const voiceLanguages = replace ? (replace.languages?.length ? replace.languages : [replace.language]) : languages
+  const script: ScriptLang = pickedScript ?? (voiceLanguages.includes('bn') ? 'bn' : 'en')
+  const pickScript = (s: ScriptLang) => {
+    setPickedScript(s)
+    if (!languages.includes(s)) setLanguages([...languages, s])
+  }
   const [description, setDescription] = useState('')
   const [consent, setConsent] = useState(false)
   const [consentNote, setConsentNote] = useState('')
@@ -287,7 +324,7 @@ export function VoiceDialog({ replace, onClose }: { replace?: Voice; onClose: ()
           <Mic size={16} />Record
         </button>
       </div>
-      {tab === 'upload' ? <UploadBox clip={clip} onClip={setClip} /> : <Recorder clip={clip} onClip={setClip} />}
+      {tab === 'upload' ? <UploadBox clip={clip} onClip={setClip} /> : <Recorder clip={clip} onClip={setClip} script={script} onScript={pickScript} />}
 
       {!replace && (
         <>

@@ -338,3 +338,10 @@ input[type='range'] { width: 100%; accent-color: var(--blue); height: 22px; marg
 /* ---------- inline text button ---------- */
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--blue); cursor: pointer; text-decoration: underline; }
 .link-btn:hover { color: var(--blue-dark, #07108a); }
+
+/* ---------- recording script (English / Bangla) ---------- */
+.read-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 6px; }
+.script-chip { cursor: pointer; height: 26px; padding: 0 11px; background: var(--card); }
+.script-chip:hover { border-color: #cbd5e1; }
+.script-chip.blue { background: var(--blue-soft); border-color: var(--blue); }
+.read-box:lang(bn) { font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', 'Bangla Sangam MN', 'Kohinoor Bangla', sans-serif; line-height: 1.75; }
